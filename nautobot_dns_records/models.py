@@ -3,6 +3,7 @@
 
 import codecs
 import ipaddress
+from decimal import Decimal
 
 import nautobot.dcim.models
 import nautobot.ipam.models
@@ -189,21 +190,21 @@ class LocRecord(PrimaryModel, Record):
     secLat = models.DecimalField(
         verbose_name=_("seconds latitude"),
         help_text=_("The seconds of latitude"),
-        validators=[MinValueValidator(0), MaxValueValidator(59.999)],
+        validators=[MinValueValidator(0), MaxValueValidator(Decimal("59.999"))],
         decimal_places=3,
         max_digits=5,
     )
     secLong = models.DecimalField(
         verbose_name=_("seconds longitude"),
         help_text=_("The seconds of longitude"),
-        validators=[MinValueValidator(0), MaxValueValidator(59.999)],
+        validators=[MinValueValidator(0), MaxValueValidator(Decimal("59.999"))],
         decimal_places=3,
         max_digits=5,
     )
     altitude = models.DecimalField(
         verbose_name=_("altitude"),
         help_text=_("altitude of the point"),
-        validators=[MinValueValidator(-100000), MaxValueValidator(42849672.95)],
+        validators=[MinValueValidator(-100000), MaxValueValidator(Decimal("42849672.95"))],
         decimal_places=2,
         max_digits=10,
     )
@@ -224,7 +225,7 @@ class LocRecord(PrimaryModel, Record):
     precision = models.DecimalField(
         verbose_name=_("precision"),
         help_text=_("precision of the coordinate"),
-        validators=[MinValueValidator(0), MaxValueValidator(90000000.00)],
+        validators=[MinValueValidator(0), MaxValueValidator(Decimal("90000000.0"))],
         decimal_places=2,
         max_digits=10,
     )
